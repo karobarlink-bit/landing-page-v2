@@ -18,7 +18,7 @@ const clean = <T>(value: T): T => stegaClean(value) as T;
 export async function getExperts(): Promise<ExpertSummary[]> {
   const { data } = await sanityFetch({ query: EXPERTS_QUERY, ...(await fetchOptions()) });
 
-  return (data as EXPERTS_QUERY_RESULT).map((expert) => ({
+  return ((data as EXPERTS_QUERY_RESULT | null) ?? []).map((expert) => ({
     id: expert._id,
     slug: clean(expert.slug) ?? '',
     name: expert.name ?? '',

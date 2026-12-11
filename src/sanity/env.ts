@@ -1,22 +1,19 @@
 // Sanity connection settings, read once and checked. Public values are
 // inlined into the browser bundle (NEXT_PUBLIC_*); tokens are server-only.
 
-function required(value: string | undefined, name: string): string {
-  if (!value) {
-    throw new Error(`Missing environment variable ${name} — add it to .env.local (see the Sanity setup notes).`);
-  }
-  return value;
-}
+//
+// When the project ID or dataset is missing (e.g. a design preview deploy
+// with no secrets), the site still builds: Sanity-backed pages render empty
+// and the Studio shows a placeholder project. Set both in production.
 
-export const projectId = required(
-  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-  'NEXT_PUBLIC_SANITY_PROJECT_ID',
+/** True when the Sanity project ID and dataset are both set. */
+export const sanityConfigured = Boolean(
+  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID && process.env.NEXT_PUBLIC_SANITY_DATASET,
 );
 
-export const dataset = required(
-  process.env.NEXT_PUBLIC_SANITY_DATASET,
-  'NEXT_PUBLIC_SANITY_DATASET',
-);
+export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'not-configured';
+
+export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
 
 /** Pinned so Sanity API behaviour can't change under us. */
 export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION ?? '2025-01-01';

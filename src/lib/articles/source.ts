@@ -20,8 +20,8 @@ export async function loadContentSource(): Promise<ContentSource> {
   // In draft mode the data carries stega markers (typed as StegaString);
   // the adapter is built to receive them and strips them where needed.
   return toContentSource(
-    articles.data as ARTICLES_QUERY_RESULT,
-    categories.data as CATEGORIES_QUERY_RESULT,
-    settings.data as SETTINGS_QUERY_RESULT,
+    ((articles.data as ARTICLES_QUERY_RESULT | null) ?? []),
+    ((categories.data as CATEGORIES_QUERY_RESULT | null) ?? []),
+    (settings.data as SETTINGS_QUERY_RESULT | null) ?? null,
   );
 }
