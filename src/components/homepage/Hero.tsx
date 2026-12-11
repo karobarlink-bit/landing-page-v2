@@ -79,14 +79,11 @@ export default function Hero() {
         />
         <div className="hero__shade" aria-hidden="true" />
 
-        <div className="wrap hero__grid">
-          <div className="hero__copy">
+        <div className="wrap hsplit">
+          <div className="hsplit__biz">
             <p className="pill pill--glass">
               <span className="live-dot" aria-hidden="true" />{' '}
-              {t({
-                en: 'Offices · Schools · Clinics · Retail · Islamabad & Rawalpindi',
-                ur: 'Offices · Schools · Clinics · Retail · Islamabad aur Rawalpindi',
-              })}
+              {t({ en: 'For businesses · Islamabad & Rawalpindi', ur: 'Businesses ke liye · Islamabad aur Rawalpindi' })}
             </p>
             <h1 id="hero-title">
               {t({ en: 'Built, fitted and kept running. ', ur: 'Banaya, fit kiya, chalta rakha. ' })}
@@ -94,11 +91,10 @@ export default function Hero() {
             </h1>
             <p className="hero__sub">
               {t({
-                en: 'KarobarLink puts managed crews of verified electricians, plumbers, AC, CCTV, carpentry and paint specialists on your site, with a team lead who owns the result, a fixed scope agreed upfront, and a digital sign-off before anyone gets paid.',
-                ur: 'KarobarLink aap ki site par verified electricians, plumbers, AC, CCTV, carpentry aur paint ki managed crew bhejta hai. Aik team lead jo nateeje ka zimmedar ho, pehle se tay scope, aur payment se pehle digital sign-off.',
+                en: 'Managed crews of verified electricians, plumbers, AC, CCTV, carpentry and paint specialists for offices, schools, clinics and shops. A team lead on site, a fixed scope, a digital sign-off and one monthly invoice.',
+                ur: 'Offices, schools, clinics aur shops ke liye verified electricians, plumbers, AC, CCTV, carpentry aur paint ki managed crews. Site par team lead, fixed scope, digital sign-off aur maheene ka aik invoice.',
               })}
             </p>
-
             <div className="btn-row hero__actions">
               <a className="btn btn--primary btn--lg btn--icon" href={CONFIG.links.proposal}>
                 {t({ en: 'Get a proposal', ur: 'Proposal hasil karein' })} <span className="btn__dot"><Icon id="i-arrow-ur" /></span>
@@ -107,37 +103,26 @@ export default function Hero() {
                 {t({ en: 'Opening an office? Start here', ur: 'Naya office? Yahan se shuru karein' })}
               </a>
             </div>
-
-            <div className="hero__alt">
-              <a className="link-light" href="#homes">
-                {t({ en: 'Need one expert at home? Get the app', ur: 'Ghar ke liye aik kaarigar? App hasil karein' })} <Icon id="i-arrow" />
-              </a>
-              <a className="link-light" href="#workers">
-                {t({ en: 'Skilled and ready to work? Join free', ur: 'Hunar hai? Muft judiye' })} <Icon id="i-arrow" />
-              </a>
-            </div>
           </div>
 
-          <aside className="hero__cards" aria-label="Sample site proposal">
-            <div className="propcard">
-              <div className="propcard__top">
-                <span className="tag tag--green"><span className="live-dot live-dot--sm" /> {t({ en: 'Signed off', ur: 'Signed off' })}</span>
-                <span className="jobcard__id">PROPOSAL · BA-0412</span>
-              </div>
-              <p className="propcard__title">{t({ en: 'Floor 3 fit-out, Blue Area', ur: 'Floor 3 fit-out, Blue Area' })}</p>
-              <ul className="propcard__team" aria-label="Recommended team">
-                <li><span className="avatar avatar--yellow">TL</span><div><b>Team lead</b><small>Site owner, daily report</small></div></li>
-                <li><span className="avatar avatar--blue">EL</span><div><b>2 electricians</b><small>Lighting, power, DB</small></div></li>
-                <li><span className="avatar avatar--blue">AC</span><div><b>AC technician</b><small>4 split units</small></div></li>
-                <li><span className="avatar avatar--blue">CP</span><div><b>Carpenter</b><small>18 workstations</small></div></li>
-              </ul>
-              <div className="propcard__sign">
-                <svg viewBox="0 0 160 40" aria-hidden="true"><path d="M4 30c10-2 14-22 22-22s-4 26 6 26 10-20 18-20-2 18 8 18 12-14 20-14 4 10 12 10 14-8 24-10 18 2 42-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
-                <span>{t({ en: 'Site in-charge · 14:20 · 12 photos', ur: 'Site in-charge · 14:20 · 12 photos' })}</span>
-              </div>
-              <div className="jobcard__price"><span>{t({ en: 'Fixed scope · 3 days', ur: 'Fixed scope · 3 din' })}</span><b>{t({ en: 'One invoice', ur: 'Aik invoice' })}</b></div>
-            </div>
-          </aside>
+          <div className="hsplit__home">
+            <span className="hsplit__tag"><Icon id="i-pin" /> {t({ en: 'For homes', ur: 'Gharon ke liye' })}</span>
+            <h2>{t({ en: 'One verified expert at your door.', ur: 'Aik verified kaarigar aap ke darwaze par.' })}</h2>
+            <p>{t({ en: 'Electrician, plumber, AC, CCTV, carpenter or painter. See the rate first, pay after the job, covered for 30 days.', ur: 'Electrician, plumber, AC, CCTV, carpenter ya painter. Pehle rate dekhein, kaam ke baad payment, 30 din ki warranty.' })}</p>
+            <ul className="hsplit__ticks">
+              <li><Icon id="i-id" />{t({ en: 'CNIC-checked, rated workers', ur: 'CNIC-checked, rated workers' })}</li>
+              <li><Icon id="i-tag" />{t({ en: 'Fixed PKR rates, no haggling', ur: 'Fixed PKR rates, koi mol-tol nahi' })}</li>
+            </ul>
+            <a className="btn btn--blue btn--icon" href={CONFIG.links.app}>
+              {t({ en: 'Get the app', ur: 'App hasil karein' })} <span className="btn__dot"><Icon id="i-arrow-ur" /></span>
+            </a>
+          </div>
+
+          <a className="hsplit__earn" href={CONFIG.links.worker} target="_blank" rel="noopener">
+            <span className="hsplit__earn-icon"><Icon id="i-trend" /></span>
+            <span><b>{t({ en: 'Earn with Karobar Link', ur: 'Karobar Link ke saath kamaayein' })}</b> {t({ en: 'Paid work, training and a career path for skilled young workers.', ur: 'Hunarmand naujawanon ke liye kaam, training aur career.' })}</span>
+            <Icon id="i-arrow" />
+          </a>
         </div>
 
         <div className="wrap">
