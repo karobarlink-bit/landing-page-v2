@@ -31,7 +31,7 @@ const REVIEWS = [
   },
   {
     job: 'Office team',
-    quote: 'A three-person team for our office. Every visit was recorded, and we get one invoice at the end of the month.',
+    quote: 'A three-person team for the office. Every visit was recorded, and one invoice arrives at the end of the month.',
     initials: 'IQ', tone: 'avatar--green', name: 'Imran Q.', loc: 'Blue Area, Islamabad',
   },
 ] as const;
@@ -73,7 +73,7 @@ export default function Reviews() {
         <div className="split-head" data-reveal ref={headRef}>
           <div>
             <p className="eyebrow">Customer reviews</p>
-            <h2 id="reviews-title">Homes across Islamabad and Rawalpindi rate us <span className="hl">4.8 out of 5.</span></h2>
+            <h2 id="reviews-title">Homes across Islamabad and Rawalpindi rate KarobarLink <span className="hl">4.8 out of 5.</span></h2>
           </div>
           <div className="ratingbox">
             <div className="ratingbox__num">4.8</div>

@@ -41,7 +41,7 @@ function SectorCheckForm() {
     <form className="tool" aria-labelledby="sector-title" onSubmit={onSubmit}>
       <div className="tool__head">
         <span className="tool__icon"><Icon id="i-pin" /></span>
-        <div><h3 id="sector-title">Are we in your sector?</h3><p>Islamabad and Rawalpindi areas</p></div>
+        <div><h3 id="sector-title">Is KarobarLink in your sector?</h3><p>Islamabad and Rawalpindi areas</p></div>
       </div>
       <div className="tool__row">
         <input
@@ -66,7 +66,7 @@ function SectorCheckForm() {
         )}
         {result?.kind === 'no' && (
           <>
-            We&apos;re not in <b>{result.raw}</b> yet, but we&apos;re expanding sector by sector.{' '}
+            Not in <b>{result.raw}</b> yet, but coverage grows sector by sector.{' '}
             <button type="button" className="linkbtn" onClick={() => openBooking({ city: 'islamabad' })}>Register for an alert →</button>
           </>
         )}
@@ -93,7 +93,7 @@ function NotifyForm() {
     <form className="tool tool--dark" aria-labelledby="notify-title" onSubmit={onSubmit}>
       <div className="tool__head">
         <span className="tool__icon"><Icon id="i-bell" /></span>
-        <div><h3 id="notify-title">Not in a live city yet?</h3><p>Register free — you&apos;ll be first in line when we launch.</p></div>
+        <div><h3 id="notify-title">Not in a live city yet?</h3><p>Register free — you&apos;ll be first in line at launch.</p></div>
       </div>
       <div className="tool__row">
         <select name="city" aria-label="Your city" value={city} onChange={(e) => setCity(e.target.value)}>
@@ -110,7 +110,7 @@ function NotifyForm() {
       <p className="tool__result" role="status" aria-live="polite">
         {message && (
           <>
-            Great — register free and we&apos;ll notify you the day we launch in <b>{message.name}</b>.{' '}
+            Great — register free and get a message the day KarobarLink launches in <b>{message.name}</b>.{' '}
             <a className="linkbtn" href={message.url} target="_blank" rel="noopener">Continue →</a>
           </>
         )}
@@ -135,7 +135,7 @@ export default function Cities() {
             <p className="eyebrow">Nationwide rollout</p>
             <h2 id="cities-title">Built for all of Pakistan. <span className="hl">Live in the twin cities today.</span></h2>
           </div>
-          <p className="lead">We launch city by city with a fully verified bench of workers, so service quality is there from day one. Islamabad and Rawalpindi are live; Lahore and Karachi are next.</p>
+          <p className="lead">KarobarLink launches city by city with a fully verified bench of workers, so service quality is there from day one. Islamabad and Rawalpindi are live; Lahore and Karachi are next.</p>
         </div>
 
         <div className="cities">

@@ -8,11 +8,16 @@ export const CONFIG = {
     worker: APP_ROUTES.registerCandidate,
     business: APP_ROUTES.registerBusiness,
     login: APP_ROUTES.login,
+    app: '/app',
+    proposal: '/#proposal',
+    setup: '/setup',
     site: 'https://www.karobarlink.com',
   },
   // WhatsApp number in international format without "+" or spaces, e.g. '923001234567'.
   // Leave empty to hide every WhatsApp button (no dead links).
   whatsapp: '',
+  // Where the "Get a proposal" form sends its email (opens the visitor's mail app).
+  proposalEmail: 'hello@karobarlink.com',
 };
 
 export interface ServiceInfo {

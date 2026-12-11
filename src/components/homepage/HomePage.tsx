@@ -1,28 +1,36 @@
 import Hero from './Hero';
-import Reviews from './Reviews';
+import Doors from './Doors';
+import Business from './Business';
+import Setup from './Setup';
+import Youth from './Youth';
+import Homes from './Homes';
 import Services from './Services';
-import Why from './Why';
 import HowItWorks from './HowItWorks';
+import Reviews from './Reviews';
 import Cities from './Cities';
 import Workers from './Workers';
-import Business from './Business';
 import FAQ from './FAQ';
-import FinalCTA from './FinalCTA';
+import Proposal from './Proposal';
 
+// Business-first order: businesses and office setup lead, the youth
+// story sits in the middle, home services and workers follow.
 export default function HomePage() {
   return (
     <div className="kl-home">
       <main id="main">
         <Hero />
-        <Reviews />
+        <Doors />
+        <Business />
+        <Setup />
+        <Youth />
+        <Homes />
         <Services />
-        <Why />
+        <Reviews />
         <HowItWorks />
         <Cities />
         <Workers />
-        <Business />
         <FAQ />
-        <FinalCTA />
+        <Proposal />
       </main>
     </div>
   );

@@ -254,7 +254,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                 ) : (
                   <>
                     <div><b>{cty.name}</b> is {cty.wave?.toLowerCase()}.</div>
-                    <div className="sheet__price">Register now and you&apos;ll be among the first to book when we go live.</div>
+                    <div className="sheet__price">Register now and you&apos;ll be among the first to book at launch.</div>
                   </>
                 )}
                 <p className="sheet__fine"><Icon id="i-shield" /> No payment now. You pay only after the job is done.</p>

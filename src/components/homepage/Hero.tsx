@@ -1,21 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Icon } from './IconSprite';
-import { useBooking } from './BookingContext';
-import ThemedSelect from './ThemedSelect';
 import { useT } from './i18n';
-import type { Bi } from './i18n';
-import { CONFIG, CITIES, waLink } from './data';
-
-const SERVICE_OPTIONS: { value: string; name: string; price: Bi }[] = [
-  { value: 'electrician', name: 'Electrician', price: { en: 'from PKR 800', ur: 'PKR 800 se' } },
-  { value: 'plumber', name: 'Plumber', price: { en: 'from PKR 700', ur: 'PKR 700 se' } },
-  { value: 'ac', name: 'AC Technician', price: { en: 'from PKR 2,500', ur: 'PKR 2,500 se' } },
-  { value: 'cctv', name: 'CCTV', price: { en: 'from PKR 3,500', ur: 'PKR 3,500 se' } },
-  { value: 'carpenter', name: 'Carpenter', price: { en: 'from PKR 1,000', ur: 'PKR 1,000 se' } },
-  { value: 'painter', name: 'Painter', price: { en: 'from PKR 4,500', ur: 'PKR 4,500 se' } },
-];
+import { CONFIG } from './data';
 
 const DESKTOP_GAP_Y_PX = 16;
 const DESKTOP_GAP_X_PX = 44;
@@ -28,11 +16,7 @@ const HERO_CLOSE_DISTANCE = 140;
 const MOBILE_BREAKPOINT = '(max-width: 720px)';
 
 export default function Hero() {
-  const { openBooking } = useBooking();
   const t = useT();
-  const [service, setService] = useState('electrician');
-  const [city, setCity] = useState('islamabad');
-  const waHref = waLink("Assalam o Alaikum, I'd like to book a service.");
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -81,23 +65,16 @@ export default function Hero() {
     };
   }, []);
 
-  const onQuickbookSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    openBooking({ service, city });
-  };
-
   return (
-    <section className="hero" aria-labelledby="hero-title" ref={sectionRef}>
+    <section className="hero hero--biz" aria-labelledby="hero-title" ref={sectionRef}>
       <div className="hero__frame">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="hero__img"
-          src="/images/hero-electrical-1200.webp"
-          srcSet="/images/hero-electrical-1200.webp 1200w, /images/hero-electrical-2400.webp 2400w"
-          sizes="100vw"
-          alt="A technician's gloved hands working on a home electrical distribution board"
-          width={2400}
-          height={1800}
+          src="/images/city-islamabad-1200.webp"
+          alt="Islamabad skyline with the Margalla Hills behind it"
+          width={1200}
+          height={800}
           fetchPriority="high"
         />
         <div className="hero__shade" aria-hidden="true" />
@@ -107,96 +84,68 @@ export default function Hero() {
             <p className="pill pill--glass">
               <span className="live-dot" aria-hidden="true" />{' '}
               {t({
-                en: 'Live in Islamabad & Rawalpindi · Rolling out across Pakistan',
-                ur: 'Islamabad aur Rawalpindi mein live · Pure Pakistan mein jald',
+                en: 'Offices · Schools · Clinics · Retail · Islamabad & Rawalpindi',
+                ur: 'Offices · Schools · Clinics · Retail · Islamabad aur Rawalpindi',
               })}
             </p>
             <h1 id="hero-title">
-              {t({ en: 'Skilled, ', ur: 'Mahir, ' })}
-              <em>{t({ en: 'verified', ur: 'verified' })}</em>
-              {t({
-                en: ' home professionals — at a price you see first.',
-                ur: ' ghar ke kaarigar — pehle rate dekhein, phir book karein.',
-              })}
+              {t({ en: 'Built, fitted and kept running. ', ur: 'Banaya, fit kiya, chalta rakha. ' })}
+              <em>{t({ en: 'By one accountable team.', ur: 'Aik zimmedar team ke saath.' })}</em>
             </h1>
             <p className="hero__sub">
               {t({
-                en: 'Electricians, plumbers, AC technicians, CCTV installers, carpenters and painters. Every worker is CNIC-checked and rated, every rate is fixed before booking, and you pay only after the job is done.',
-                ur: 'Electrician, plumber, AC technician, CCTV installer, carpenter aur painter. Har worker CNIC-checked aur rated hai, har rate booking se pehle fix hota hai, aur payment sirf kaam mukammal hone ke baad.',
+                en: 'KarobarLink puts managed crews of verified electricians, plumbers, AC, CCTV, carpentry and paint specialists on your site, with a team lead who owns the result, a fixed scope agreed upfront, and a digital sign-off before anyone gets paid.',
+                ur: 'KarobarLink aap ki site par verified electricians, plumbers, AC, CCTV, carpentry aur paint ki managed crew bhejta hai. Aik team lead jo nateeje ka zimmedar ho, pehle se tay scope, aur payment se pehle digital sign-off.',
               })}
             </p>
 
-            <form className="quickbook" aria-label="Quick booking" onSubmit={onQuickbookSubmit}>
-              <div className="quickbook__field">
-                <span>{t({ en: 'Service', ur: 'Service' })}</span>
-                <ThemedSelect
-                  ariaLabel="Choose a service"
-                  value={service}
-                  onChange={setService}
-                  options={SERVICE_OPTIONS.map((o) => ({
-                    value: o.value,
-                    label: <>{o.name} · <span className="themed-select__price">{t(o.price)}</span></>,
-                  }))}
-                />
-              </div>
-              <div className="quickbook__field">
-                <span>{t({ en: 'City', ur: 'Shehar' })}</span>
-                <ThemedSelect
-                  ariaLabel="Choose your city"
-                  value={city}
-                  onChange={setCity}
-                  options={Object.entries(CITIES).filter(([, c]) => c.live).map(([key, c]) => ({ value: key, label: c.name }))}
-                />
-              </div>
-              <button className="btn btn--primary btn--icon quickbook__go" type="submit">
-                {t({ en: 'Book now', ur: 'Abhi book karein' })} <span className="btn__dot"><Icon id="i-arrow" /></span>
-              </button>
-            </form>
+            <div className="btn-row hero__actions">
+              <a className="btn btn--primary btn--lg btn--icon" href={CONFIG.links.proposal}>
+                {t({ en: 'Get a proposal', ur: 'Proposal hasil karein' })} <span className="btn__dot"><Icon id="i-arrow-ur" /></span>
+              </a>
+              <a className="btn btn--ghost-light btn--lg" href={CONFIG.links.setup}>
+                {t({ en: 'Opening an office? Start here', ur: 'Naya office? Yahan se shuru karein' })}
+              </a>
+            </div>
 
             <div className="hero__alt">
-              <a className="link-light" href={CONFIG.links.worker} target="_blank" rel="noopener">
-                {t({ en: 'Are you a technician? Join free', ur: 'Aap kaarigar hain? Muft judiye' })} <Icon id="i-arrow" />
+              <a className="link-light" href="#homes">
+                {t({ en: 'Need one expert at home? Get the app', ur: 'Ghar ke liye aik kaarigar? App hasil karein' })} <Icon id="i-arrow" />
               </a>
-              {waHref && (
-                <a className="link-light wa-only" href={waHref} target="_blank" rel="noopener">
-                  <Icon id="i-whatsapp" /> {t({ en: 'Book on WhatsApp', ur: 'WhatsApp par book karein' })}
-                </a>
-              )}
+              <a className="link-light" href="#workers">
+                {t({ en: 'Skilled and ready to work? Join free', ur: 'Hunar hai? Muft judiye' })} <Icon id="i-arrow" />
+              </a>
             </div>
           </div>
 
-          <aside className="hero__cards" aria-label="Highlights">
-            <div className="statcard">
-              <div className="statcard__num">4.8<small>/5</small></div>
-              <div className="stars" aria-label="4.8 out of 5 stars">
-                {Array.from({ length: 5 }).map((_, i) => <Icon key={i} id="i-star" />)}
+          <aside className="hero__cards" aria-label="Sample site proposal">
+            <div className="propcard">
+              <div className="propcard__top">
+                <span className="tag tag--green"><span className="live-dot live-dot--sm" /> {t({ en: 'Signed off', ur: 'Signed off' })}</span>
+                <span className="jobcard__id">PROPOSAL · BA-0412</span>
               </div>
-              <div className="statcard__bar" aria-hidden="true"><i /></div>
-              <p>{t({ en: 'Average rating from 640+ verified job reviews', ur: '640+ verified job reviews ka average rating' })}</p>
-            </div>
-            <div className="jobcard">
-              <div className="jobcard__top">
-                <span className="tag tag--green"><span className="live-dot live-dot--sm" /> {t({ en: 'Confirmed', ur: 'Confirmed' })}</span>
-                <span className="jobcard__id">#KL-24817</span>
+              <p className="propcard__title">{t({ en: 'Floor 3 fit-out, Blue Area', ur: 'Floor 3 fit-out, Blue Area' })}</p>
+              <ul className="propcard__team" aria-label="Recommended team">
+                <li><span className="avatar avatar--yellow">TL</span><div><b>Team lead</b><small>Site owner, daily report</small></div></li>
+                <li><span className="avatar avatar--blue">EL</span><div><b>2 electricians</b><small>Lighting, power, DB</small></div></li>
+                <li><span className="avatar avatar--blue">AC</span><div><b>AC technician</b><small>4 split units</small></div></li>
+                <li><span className="avatar avatar--blue">CP</span><div><b>Carpenter</b><small>18 workstations</small></div></li>
+              </ul>
+              <div className="propcard__sign">
+                <svg viewBox="0 0 160 40" aria-hidden="true"><path d="M4 30c10-2 14-22 22-22s-4 26 6 26 10-20 18-20-2 18 8 18 12-14 20-14 4 10 12 10 14-8 24-10 18 2 42-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+                <span>{t({ en: 'Site in-charge · 14:20 · 12 photos', ur: 'Site in-charge · 14:20 · 12 photos' })}</span>
               </div>
-              <p className="jobcard__title">{t({ en: 'Ceiling fan installation', ur: 'Ceiling fan installation' })}</p>
-              <p className="jobcard__meta"><Icon id="i-pin" /> G-13/2, Islamabad</p>
-              <div className="jobcard__pro">
-                <span className="avatar avatar--blue">HI</span>
-                <div><b>Hamza I.</b><small>{t({ en: 'Electrician · Level 3 · ★ 4.9', ur: 'Electrician · Level 3 · ★ 4.9' })}</small></div>
-                <span className="verified"><Icon id="i-shield" /> CNIC</span>
-              </div>
-              <div className="jobcard__price"><span>{t({ en: 'Fixed rate', ur: 'Fixed rate' })}</span><b>PKR 800</b></div>
+              <div className="jobcard__price"><span>{t({ en: 'Fixed scope · 3 days', ur: 'Fixed scope · 3 din' })}</span><b>{t({ en: 'One invoice', ur: 'Aik invoice' })}</b></div>
             </div>
           </aside>
         </div>
 
         <div className="wrap">
-          <ul className="truststrip" aria-label="Why customers trust KarobarLink">
-            <li><Icon id="i-id" /><span><b>{t({ en: 'CNIC-verified', ur: 'CNIC-verified' })}</b> {t({ en: 'skill-tested workers', ur: 'skill-tested workers' })}</span></li>
-            <li><Icon id="i-tag" /><span><b>{t({ en: 'Upfront PKR rates', ur: 'Pehle se PKR rate' })}</b> {t({ en: 'no haggling', ur: 'koi mol-tol nahi' })}</span></li>
-            <li><Icon id="i-wallet" /><span><b>{t({ en: 'Pay after', ur: 'Payment baad mein' })}</b> {t({ en: 'the job is done', ur: 'kaam mukammal hone par' })}</span></li>
-            <li><Icon id="i-warranty" /><span><b>{t({ en: '30-day', ur: '30 din ki' })}</b> {t({ en: 'workmanship warranty', ur: 'kaam ki warranty' })}</span></li>
+          <ul className="truststrip" aria-label="How KarobarLink runs a site">
+            <li><Icon id="i-users" /><span><b>{t({ en: 'Managed crews', ur: 'Managed crews' })}</b> {t({ en: 'with a lead on site', ur: 'site par team lead' })}</span></li>
+            <li><Icon id="i-tag" /><span><b>{t({ en: 'Fixed scope', ur: 'Fixed scope' })}</b> {t({ en: 'priced before work starts', ur: 'kaam se pehle qeemat' })}</span></li>
+            <li><Icon id="i-pen" /><span><b>{t({ en: 'Digital sign-off', ur: 'Digital sign-off' })}</b> {t({ en: 'signature, time, photos', ur: 'signature, waqt, photos' })}</span></li>
+            <li><Icon id="i-invoice" /><span><b>{t({ en: 'One invoice', ur: 'Aik invoice' })}</b> {t({ en: 'every branch, every month', ur: 'har branch, har maheena' })}</span></li>
           </ul>
         </div>
       </div>

@@ -13,24 +13,25 @@ import SiteFooter from '@/components/sections/SiteFooter';
 // (/studio), whose UI it would restyle. The URL paths are unchanged.
 
 export const metadata: Metadata = {
-  title: 'KarobarLink — Pakistan\'s Skill-to-Income Platform',
+  title: 'KarobarLink — Managed work crews for offices, sites and homes',
   description:
-    'Verified workers, fixed prices, no haggling. Connect with skilled tradespeople in Karachi, Lahore, Islamabad and Rawalpindi.',
+    'Office setup, fit-out, installation and upkeep by managed crews of verified tradespeople in Islamabad and Rawalpindi. One team lead, digital sign-off, one monthly invoice.',
   keywords: [
     'KarobarLink', 'skilled workers Pakistan', 'electrician Karachi',
-    'plumber Lahore', 'home services Pakistan', 'verified workers',
+    'office setup Islamabad', 'office fit-out Pakistan', 'facility maintenance Islamabad',
+    'home services Pakistan', 'verified workers', 'skilled jobs for youth Pakistan',
   ],
   openGraph: {
-    title: 'KarobarLink — Pakistan\'s Skill-to-Income Platform',
+    title: 'KarobarLink — Managed work crews for offices, sites and homes',
     description:
-      'Connect with verified, skilled workers at fair fixed prices. No haggling.',
+      'Built, fitted and kept running by one accountable team. Verified crews, digital sign-off, one invoice.',
     type: 'website',
     locale: 'en_PK',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'KarobarLink — Pakistan\'s Skill-to-Income Platform',
-    description: 'Verified workers, fixed prices, no haggling.',
+    title: 'KarobarLink — Managed work crews for offices, sites and homes',
+    description: 'Built, fitted and kept running by one accountable team.',
   },
 };
 

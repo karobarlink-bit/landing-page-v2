@@ -17,12 +17,12 @@
   --kb-navy-rgb:   8, 44, 99;
   --kb-green:      #2e7d32;
   --kb-green-rgb:  46, 125, 50;
-  --kb-yellow:     #ffd43b;
-  --kb-yellow-rgb: 255, 212, 59;
+  --kb-yellow:     #f8ba04;
+  --kb-yellow-rgb: 248, 186, 4;
   --kb-yellow-ink: #8a6200;
   /* The previous base shade, same hue — a ready-made darker companion
      for hovers instead of a newly invented one. */
-  --kb-yellow-dim: #f0c419;
+  --kb-yellow-dim: #e0a800;
   --kb-red:        #dc2626;
   --kb-red-rgb:    220, 38, 38;
 
@@ -63,7 +63,7 @@
   --shadow-3: 0 22px 52px -18px rgba(13, 71, 161, 0.42), 0 12px 24px -18px rgba(8, 44, 99, 0.48);
 
   /* Typography */
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter, "Inter"), "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Breakpoints (reference only — use media queries) */
