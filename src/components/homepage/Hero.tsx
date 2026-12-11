@@ -66,72 +66,76 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="hero hero--biz" aria-labelledby="hero-title" ref={sectionRef}>
-      <div className="hero__frame">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="hero__img"
-          src="/images/city-islamabad-1200.webp"
-          alt="Islamabad skyline with the Margalla Hills behind it"
-          width={1200}
-          height={800}
-          fetchPriority="high"
-        />
-        <div className="hero__shade" aria-hidden="true" />
-
-        <div className="wrap hsplit">
-          <div className="hsplit__biz">
-            <p className="pill pill--glass">
-              <span className="live-dot" aria-hidden="true" />{' '}
-              {t({ en: 'For businesses · Islamabad & Rawalpindi', ur: 'Businesses ke liye · Islamabad aur Rawalpindi' })}
-            </p>
+    <section className="hero hero--split" aria-labelledby="hero-title" ref={sectionRef}>
+      <div className="hero__frame hsplit2">
+        <div className="hpanel hpanel--biz">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="hero__img"
+            src="/images/city-islamabad-1200.webp"
+            alt="Islamabad skyline with the Margalla Hills behind it"
+            width={1200}
+            height={800}
+            fetchPriority="high"
+          />
+          <div className="hero__shade" aria-hidden="true" />
+          <div className="hpanel__inner">
+            <span className="hpanel__tag hpanel__tag--dark"><Icon id="i-building" /> {t({ en: 'For businesses', ur: 'Businesses ke liye' })}</span>
             <h1 id="hero-title">
               {t({ en: 'Built, fitted and kept running. ', ur: 'Banaya, fit kiya, chalta rakha. ' })}
               <em>{t({ en: 'By one accountable team.', ur: 'Aik zimmedar team ke saath.' })}</em>
             </h1>
-            <p className="hero__sub">
+            <p className="hpanel__sub">
               {t({
-                en: 'Managed crews of verified electricians, plumbers, AC, CCTV, carpentry and paint specialists for offices, schools, clinics and shops. A team lead on site, a fixed scope, a digital sign-off and one monthly invoice.',
-                ur: 'Offices, schools, clinics aur shops ke liye verified electricians, plumbers, AC, CCTV, carpentry aur paint ki managed crews. Site par team lead, fixed scope, digital sign-off aur maheene ka aik invoice.',
+                en: 'Managed crews of verified tradespeople for offices, schools, clinics and shops. A team lead on site, a fixed scope, a digital sign-off and one monthly invoice.',
+                ur: 'Offices, schools, clinics aur shops ke liye verified kaarigaron ki managed crews. Site par team lead, fixed scope, digital sign-off aur maheene ka aik invoice.',
               })}
             </p>
-            <div className="btn-row hero__actions">
+            <div className="btn-row">
               <a className="btn btn--primary btn--lg btn--icon" href={CONFIG.links.proposal}>
                 {t({ en: 'Get a proposal', ur: 'Proposal hasil karein' })} <span className="btn__dot"><Icon id="i-arrow-ur" /></span>
               </a>
               <a className="btn btn--ghost-light btn--lg" href={CONFIG.links.setup}>
-                {t({ en: 'Opening an office? Start here', ur: 'Naya office? Yahan se shuru karein' })}
+                {t({ en: 'Opening an office?', ur: 'Naya office?' })}
               </a>
             </div>
-          </div>
-
-          <div className="hsplit__home">
-            <span className="hsplit__tag"><Icon id="i-pin" /> {t({ en: 'For homes', ur: 'Gharon ke liye' })}</span>
-            <h2>{t({ en: 'One verified expert at your door.', ur: 'Aik verified kaarigar aap ke darwaze par.' })}</h2>
-            <p>{t({ en: 'Electrician, plumber, AC, CCTV, carpenter or painter. See the rate first, pay after the job, covered for 30 days.', ur: 'Electrician, plumber, AC, CCTV, carpenter ya painter. Pehle rate dekhein, kaam ke baad payment, 30 din ki warranty.' })}</p>
-            <ul className="hsplit__ticks">
-              <li><Icon id="i-id" />{t({ en: 'CNIC-checked, rated workers', ur: 'CNIC-checked, rated workers' })}</li>
-              <li><Icon id="i-tag" />{t({ en: 'Fixed PKR rates, no haggling', ur: 'Fixed PKR rates, koi mol-tol nahi' })}</li>
+            <ul className="hpanel__points hpanel__points--dark">
+              <li><Icon id="i-users" />{t({ en: 'Managed crews with a lead on site', ur: 'Site par team lead ke saath crews' })}</li>
+              <li><Icon id="i-pen" />{t({ en: 'Digital sign-off: signature, time, photos', ur: 'Digital sign-off: signature, waqt, photos' })}</li>
+              <li><Icon id="i-invoice" />{t({ en: 'One invoice, every branch, every month', ur: 'Har branch ka aik maheenay ka invoice' })}</li>
             </ul>
-            <a className="btn btn--blue btn--icon" href={CONFIG.links.app}>
-              {t({ en: 'Get the app', ur: 'App hasil karein' })} <span className="btn__dot"><Icon id="i-arrow-ur" /></span>
-            </a>
           </div>
-
-          <a className="hsplit__earn" href={CONFIG.links.worker} target="_blank" rel="noopener">
-            <span className="hsplit__earn-icon"><Icon id="i-trend" /></span>
-            <span><b>{t({ en: 'Earn with Karobar Link', ur: 'Karobar Link ke saath kamaayein' })}</b> {t({ en: 'Paid work, training and a career path for skilled young workers.', ur: 'Hunarmand naujawanon ke liye kaam, training aur career.' })}</span>
-            <Icon id="i-arrow" />
-          </a>
         </div>
 
-        <div className="wrap">
-          <ul className="truststrip" aria-label="How KarobarLink runs a site">
-            <li><Icon id="i-users" /><span><b>{t({ en: 'Managed crews', ur: 'Managed crews' })}</b> {t({ en: 'with a lead on site', ur: 'site par team lead' })}</span></li>
-            <li><Icon id="i-tag" /><span><b>{t({ en: 'Fixed scope', ur: 'Fixed scope' })}</b> {t({ en: 'priced before work starts', ur: 'kaam se pehle qeemat' })}</span></li>
-            <li><Icon id="i-pen" /><span><b>{t({ en: 'Digital sign-off', ur: 'Digital sign-off' })}</b> {t({ en: 'signature, time, photos', ur: 'signature, waqt, photos' })}</span></li>
-            <li><Icon id="i-invoice" /><span><b>{t({ en: 'One invoice', ur: 'Aik invoice' })}</b> {t({ en: 'every branch, every month', ur: 'har branch, har maheena' })}</span></li>
-          </ul>
+        <div className="hpanel hpanel--home">
+          <div className="hpanel__inner">
+            <span className="hpanel__tag"><Icon id="i-pin" /> {t({ en: 'For homes', ur: 'Gharon ke liye' })}</span>
+            <h2 className="hpanel__title">
+              {t({ en: 'One verified expert ', ur: 'Aik verified kaarigar ' })}
+              <em>{t({ en: 'at your door.', ur: 'aap ke darwaze par.' })}</em>
+            </h2>
+            <p className="hpanel__sub">
+              {t({ en: 'Electrician, plumber, AC, CCTV, carpenter or painter. See the rate first, pay after the job, covered for 30 days.', ur: 'Electrician, plumber, AC, CCTV, carpenter ya painter. Pehle rate dekhein, kaam ke baad payment, 30 din ki warranty.' })}
+            </p>
+            <div className="btn-row">
+              <a className="btn btn--blue btn--lg btn--icon" href={CONFIG.links.app}>
+                {t({ en: 'Get the app', ur: 'App hasil karein' })} <span className="btn__dot"><Icon id="i-arrow-ur" /></span>
+              </a>
+              <a className="btn btn--ghost-dark btn--lg" href="#services">
+                {t({ en: 'See rates', ur: 'Rates dekhein' })}
+              </a>
+            </div>
+            <ul className="hpanel__points">
+              <li><Icon id="i-id" />{t({ en: 'CNIC-checked, rated workers', ur: 'CNIC-checked, rated workers' })}</li>
+              <li><Icon id="i-tag" />{t({ en: 'Fixed PKR rates, no haggling', ur: 'Fixed PKR rates, koi mol-tol nahi' })}</li>
+              <li><Icon id="i-wallet" />{t({ en: 'Pay only after the job is done', ur: 'Payment sirf kaam ke baad' })}</li>
+            </ul>
+            <a className="hpanel__earn" href={CONFIG.links.worker} target="_blank" rel="noopener">
+              <span className="hpanel__earn-icon"><Icon id="i-trend" /></span>
+              <span><b>{t({ en: 'Earn with Karobar Link', ur: 'Karobar Link ke saath kamaayein' })}</b>{t({ en: 'Paid work, training and a career path for skilled young workers', ur: 'Hunarmand naujawanon ke liye kaam, training aur career' })}</span>
+              <Icon id="i-arrow" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
