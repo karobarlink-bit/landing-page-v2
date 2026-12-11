@@ -1,0 +1,48 @@
+{
+  "name": "karobarlink-landingpage",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typegen": "sanity schema extract --path=./src/sanity/extract.json && sanity typegen generate"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aJkal-abdulmoiz/KarobarLink-LandingPage.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/aJkal-abdulmoiz/KarobarLink-LandingPage/issues"
+  },
+  "homepage": "https://github.com/aJkal-abdulmoiz/KarobarLink-LandingPage#readme",
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@sanity/ui": "^4.4.10",
+    "@sanity/vision": "^6.20.0",
+    "@types/qrcode": "^1.5.6",
+    "lucide-react": "^0.469.0",
+    "motion": "^14.4.0",
+    "next": "^16.2.9",
+    "next-sanity": "^13.3.4",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.20.0",
+    "server-only": "^0.0.1",
+    "styled-components": "^6.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

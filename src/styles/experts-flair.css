@@ -1,0 +1,242 @@
+/* ============================================================
+   Experts — the decorative layer for /experts: motion and the
+   skill ribbon. Loaded after experts.css.
+   ============================================================ */
+
+/* ── 1. Scroll progress ───────────────────────────────────── */
+.ex-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  height: 3px;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--kb-blue), var(--kb-yellow));
+}
+
+/* ── 2. Constellation extras ──────────────────────────────── */
+.ex-orbit__ring {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(13, 71, 161, 0.1);
+  border-radius: 50%;
+  animation: ex-spin 38s linear infinite;
+}
+/* A bead riding on the ring */
+.ex-orbit__ring::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--kb-yellow);
+  box-shadow: 0 0 14px rgba(var(--kb-yellow-rgb), 0.8);
+}
+.ex-orbit__ring--outer { inset: 3%; }
+.ex-orbit__ring--inner { inset: 27%; animation-duration: 24s; animation-direction: reverse; }
+.ex-orbit__ring--inner::after { background: var(--kb-blue); box-shadow: 0 0 14px rgba(13, 71, 161, 0.8); }
+@keyframes ex-spin { to { transform: rotate(360deg); } }
+
+.ex-orbit__link { transition: stroke 200ms ease, stroke-width 200ms ease; }
+.ex-orbit__link.is-active { stroke: var(--kb-yellow); stroke-width: 3.5; }
+
+/* A full-size layer carries each dot, so it moves by transform alone */
+.ex-pulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation-duration: 3.2s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.ex-pulse::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 4.5px);
+  left: calc(50% - 4.5px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--kb-blue);
+  box-shadow: 0 0 12px 3px rgba(13, 71, 161, 0.45);
+}
+/* One path per spot (see SPOTS in Constellation.tsx). Written out, because
+   keyframes that read variables can't run off the main thread. */
+.ex-pulse--0 { animation-name: ex-travel-0; }
+@keyframes ex-travel-0 {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 1; }
+  60%  { transform: translate(0%, -41%); opacity: 1; }
+  70%, 100% { transform: translate(0%, -41%); opacity: 0; }
+}
+.ex-pulse--1 { animation-name: ex-travel-1; }
+@keyframes ex-travel-1 {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 1; }
+  60%  { transform: translate(37%, -17%); opacity: 1; }
+  70%, 100% { transform: translate(37%, -17%); opacity: 0; }
+}
+.ex-pulse--2 { animation-name: ex-travel-2; }
+@keyframes ex-travel-2 {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 1; }
+  60%  { transform: translate(27%, 33%); opacity: 1; }
+  70%, 100% { transform: translate(27%, 33%); opacity: 0; }
+}
+.ex-pulse--3 { animation-name: ex-travel-3; }
+@keyframes ex-travel-3 {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 1; }
+  60%  { transform: translate(-27%, 33%); opacity: 1; }
+  70%, 100% { transform: translate(-27%, 33%); opacity: 0; }
+}
+.ex-pulse--4 { animation-name: ex-travel-4; }
+@keyframes ex-travel-4 {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 1; }
+  60%  { transform: translate(-37%, -17%); opacity: 1; }
+  70%, 100% { transform: translate(-37%, -17%); opacity: 0; }
+}
+
+.ex-orbit__chips { position: absolute; inset: 0; pointer-events: none; }
+.ex-orbit__chip-slot { position: absolute; transform: translate(-50%, -50%); animation: ex-chip-float 7s ease-in-out infinite; }
+@keyframes ex-chip-float { 50% { transform: translate(-50%, calc(-50% - 6px)); } }
+.ex-orbit__chip {
+  display: block;
+  padding: 6px 12px;
+  border: 1px solid rgba(13, 71, 161, 0.12);
+  border-radius: var(--r-pill);
+  color: var(--kb-blue);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-2);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* The slot carries the mouse parallax; the hub inside pops in */
+.ex-orbit__hub-slot { position: absolute; top: calc(50% - 46px); left: calc(50% - 46px); }
+.ex-orbit__hub-slot .ex-orbit__hub { position: relative; top: auto; left: auto; }
+.ex-orbit__hub::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(13, 71, 161, 0.35);
+  border-radius: 50%;
+  animation: ripple 2.4s ease-out infinite;
+}
+
+/* ── 3. Skill ribbon ──────────────────────────────────────── */
+.ex-ribbon {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: clamp(40px, 6vw, 80px);
+  padding-block: var(--s-6);
+  overflow: hidden;
+  /* Tilted a touch, and wider than the page so no corner shows */
+  width: 104%;
+  margin-left: -2%;
+  rotate: -1.6deg;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--kb-navy), var(--kb-blue) 65%, #1565c0);
+  box-shadow: var(--shadow-3);
+}
+.ex-ribbon__row { display: flex; width: max-content; will-change: transform; animation: marquee 48s linear infinite; }
+.ex-ribbon__row--reverse { animation-direction: reverse; animation-duration: 56s; }
+.ex-ribbon:hover .ex-ribbon__row { animation-play-state: paused; }
+.ex-ribbon__list { display: flex; margin: 0; padding: 0; list-style: none; }
+.ex-ribbon__list li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-6);
+  padding-right: var(--s-6);
+  font-size: clamp(17px, 2.4vw, 26px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ex-ribbon__list li svg { color: var(--kb-yellow); fill: currentColor; }
+.ex-ribbon__row--reverse li { color: rgba(255, 255, 255, 0.62); }
+
+/* ── 4. Core card extras ──────────────────────────────────── */
+/* A bead circles on each ring behind the initials */
+.ex-core__media .ex-portrait::before,
+.ex-core__media .ex-portrait::after {
+  background: radial-gradient(circle at 50% 4px, #ffffff 3.5px, transparent 4.5px);
+  animation: ex-ring-spin 16s linear infinite paused;
+}
+.ex-core__media .ex-portrait::after { animation-duration: 27s; animation-direction: reverse; }
+.ex-core__card:hover .ex-portrait::before,
+.ex-core__card:hover .ex-portrait::after { animation-play-state: running; }
+@keyframes ex-ring-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* A sweep of light across the artwork on hover */
+.ex-core__media::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+.ex-core__card:hover .ex-core__media::after { left: 130%; transition: left 800ms ease; }
+
+/* ── 5. Call to action extras ─────────────────────────────── */
+.ex-cta { position: relative; overflow: hidden; }
+.ex-cta > h2, .ex-cta > p, .ex-cta > a { position: relative; }
+.ex-cta__floater { position: absolute; display: none; animation: ex-float 6s ease-in-out infinite; }
+.ex-cta .ex-cta__portrait {
+  width: 56px;
+  height: 56px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  font-size: 16px;
+}
+
+/* ── Nothing loops while out of sight ─────────────────────── */
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after { animation-play-state: paused !important; }
+
+/* ── 6. Responsive ────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .ex-orbit__chips { display: none; }
+}
+
+@media (max-width: 479px) {
+  .ex-orbit__hub-slot { top: calc(50% - 36px); left: calc(50% - 36px); }
+  .ex-orbit__hub-slot .ex-orbit__hub { top: auto; left: auto; }
+}
+
+/* On a narrower constellation the bottom chip would crowd two labels */
+@media (max-width: 1279px) {
+  .ex-orbit__chip-slot:nth-child(3) { display: none; }
+}
+
+@media (min-width: 900px) {
+  .ex-cta__floater { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-orbit__ring,
+  .ex-orbit__chip-slot,
+  .ex-orbit__hub::before,
+  .ex-cta__floater,
+  .ex-core__media .ex-portrait::before,
+  .ex-core__media .ex-portrait::after { animation: none; }
+  .ex-pulse,
+  .ex-core__media::after { display: none; }
+  /* Show every specialisation at once instead of scrolling */
+  .ex-ribbon__row { width: auto; animation: none; justify-content: center; }
+  .ex-ribbon__list { flex-wrap: wrap; justify-content: center; row-gap: var(--s-2); }
+  .ex-ribbon__list[aria-hidden] { display: none; }
+}
