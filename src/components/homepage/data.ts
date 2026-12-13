@@ -1,4 +1,4 @@
-import { APP_ROUTES } from '@/lib/appRoutes';
+import { APP_ROUTES, APP_URL } from '@/lib/appRoutes';
 
 // Single place to change where every CTA on the homepage hands off to.
 // Routes come from the shared map so NEXT_PUBLIC_APP_URL still applies.
@@ -8,14 +8,19 @@ export const CONFIG = {
     worker: APP_ROUTES.registerCandidate,
     business: APP_ROUTES.registerBusiness,
     login: APP_ROUTES.login,
-    app: '/app',
+    // Web app first: every "Open Web App" / "Get the App" CTA goes to the web
+    // app (NEXT_PUBLIC_APP_URL), not the stores.
+    webApp: APP_URL,
+    app: APP_ROUTES.registerClient,
     proposal: '/#proposal',
     setup: '/setup',
     site: 'https://www.karobarlink.com',
   },
-  // WhatsApp number in international format without "+" or spaces, e.g. '923001234567'.
-  // Leave empty to hide every WhatsApp button (no dead links).
-  whatsapp: '',
+  // Project desk WhatsApp number, international format without "+" or spaces,
+  // e.g. 923001234567. Set NEXT_PUBLIC_WHATSAPP_NUMBER on the host. When it is
+  // empty, WhatsApp links still work: they open WhatsApp with the message
+  // ready and let the visitor pick the chat.
+  whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
   // Where the "Get a proposal" form sends its email (opens the visitor's mail app).
   proposalEmail: 'hello@karobarlink.com',
 };
@@ -70,6 +75,7 @@ export function pkr(n: number): string {
   return 'PKR ' + n.toLocaleString('en-PK');
 }
 
-export function waLink(text: string): string | null {
-  return CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}` : null;
+/** WhatsApp deep link with a pre-filled message (falls back to the chat picker when no number is set). */
+export function waLink(text: string): string {
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 }

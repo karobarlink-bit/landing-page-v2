@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from './IconSprite';
@@ -9,14 +10,21 @@ import { CONFIG } from './data';
 // Section anchors on this page, then the site's other pages.
 const SECTION_LINKS = [
   { label: 'Businesses', href: '/#business' },
+  { label: 'Services', href: '/#services' },
   { label: 'Homes', href: '/#homes' },
   { label: 'Workers', href: '/#workers' },
 ] as const;
 
 const PAGE_LINKS = [
   { label: 'Office setup', href: '/setup' },
-  { label: 'Experts', href: '/experts' },
   { label: 'Articlenama', href: '/articlenama' },
+] as const;
+
+// /setup is a paid-ad landing page for businesses: only B2B links there.
+const SETUP_LINKS = [
+  { label: 'What is covered', href: '#business' },
+  { label: 'How it works', href: '#how' },
+  { label: 'FAQ', href: '#faq' },
 ] as const;
 
 export default function Navbar() {
@@ -34,6 +42,9 @@ export default function Navbar() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+  const isSetup = usePathname() === '/setup';
+  const sectionLinks = isSetup ? SETUP_LINKS : SECTION_LINKS;
+  const pageLinks = isSetup ? [] : PAGE_LINKS;
 
   return (
     <header className={`nav${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-open' : ''}`} id="top">
@@ -43,16 +54,18 @@ export default function Navbar() {
           <span>Karobar<b>Link</b></span>
         </Link>
         <nav className="nav__links" aria-label="Primary">
-          {SECTION_LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-          {PAGE_LINKS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+          {sectionLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          {pageLinks.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
         </nav>
         <div className="nav__cta">
-          <a className="nav__signin hide-sm" href={CONFIG.links.login}>Sign in</a>
-          <a className="btn btn--blue btn--sm hide-sm" href={CONFIG.links.app}>
-            Get the app
-          </a>
-          <a className="btn btn--primary btn--sm btn--icon" href={CONFIG.links.proposal}>
-            Get a proposal <span className="btn__dot"><Icon id="i-arrow-ur" /></span>
+          {!isSetup && <a className="nav__signin hide-sm" href={CONFIG.links.login}>Sign in</a>}
+          {!isSetup && (
+            <a className="btn btn--blue btn--sm hide-sm" href={CONFIG.links.webApp} target="_blank" rel="noopener">
+              Open Web App
+            </a>
+          )}
+          <a className="btn btn--primary btn--sm btn--icon" href={isSetup ? '#proposal' : CONFIG.links.proposal}>
+            Get a Proposal <span className="btn__dot"><Icon id="i-arrow-ur" /></span>
           </a>
           <button
             className="nav__toggle"
@@ -67,15 +80,19 @@ export default function Navbar() {
         </div>
       </div>
       <div className="nav__mobile" id="mobile-menu" hidden={!menuOpen}>
-        {SECTION_LINKS.map((l) => <a key={l.href} href={l.href} onClick={closeMenu}>{l.label}</a>)}
+        {sectionLinks.map((l) => <a key={l.href} href={l.href} onClick={closeMenu}>{l.label}</a>)}
         <a href="/#faq" onClick={closeMenu}>FAQ</a>
-        {PAGE_LINKS.map((l) => (
+        {pageLinks.map((l) => (
           <Link key={l.href} href={l.href} onClick={closeMenu}>{l.label}</Link>
         ))}
-        <a href={CONFIG.links.login} onClick={closeMenu}>Sign in</a>
-        <a className="btn btn--blue" href={CONFIG.links.app} onClick={closeMenu}>
-          Get the app
-        </a>
+        {!isSetup && <a href={CONFIG.links.login} onClick={closeMenu}>Sign in</a>}
+        {isSetup ? (
+          <a className="btn btn--blue" href="#proposal" onClick={closeMenu}>Get a Proposal</a>
+        ) : (
+          <a className="btn btn--blue" href={CONFIG.links.webApp} target="_blank" rel="noopener" onClick={closeMenu}>
+            Open Web App
+          </a>
+        )}
       </div>
     </header>
   );

@@ -177,7 +177,7 @@ export const FAQ_ITEMS: FAQItem[] = [
 // ── Footer Copy ───────────────────────────────────────────────
 export const FOOTER_COPY: FooterCopy = {
   en: {
-    paragraph: "Pakistan's skill-to-income platform. Connecting verified workers with people who need real services — at fair, fixed prices.",
+    paragraph: "Managed crews for offices and verified experts for homes across Islamabad and Rawalpindi, with a real career path for the people who do the work.",
     built:     '© 2026 KarobarLink (SMC-Private) Limited · Built in Pakistan 🇵🇰',
     columns: [
       {
@@ -221,7 +221,7 @@ export const FOOTER_COPY: FooterCopy = {
     ],
   },
   ur: {
-    paragraph: 'Pakistan ka skill-to-income platform. Verified workers ko un logon se connect karta hai jinko real services fair, fixed prices par chahiye.',
+    paragraph: 'Islamabad aur Rawalpindi mein offices ke liye managed crews, gharon ke liye verified kaarigar, aur kaam karne walon ke liye asal career.',
     built:     '© 2026 KarobarLink (SMC-Private) Limited · Pakistan mein built 🇵🇰',
     columns: [
       {

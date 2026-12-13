@@ -3,7 +3,6 @@ import '@/styles/variables.css';
 import '@/styles/navbar.css';
 import LanguageProvider from '@/components/providers/LanguageProvider';
 import IconSprite from '@/components/homepage/IconSprite';
-import BookingProvider from '@/components/homepage/BookingContext';
 import Navbar from '@/components/homepage/Navbar';
 import MobileBar from '@/components/homepage/MobileBar';
 import SiteFooter from '@/components/sections/SiteFooter';
@@ -40,18 +39,16 @@ export default function SiteLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // The navbar, icon sprite and booking sheet are site chrome: every page
+  // The navbar and icon sprite are site chrome: every page
   // in this group gets the same ones.
   return (
     <LanguageProvider>
       <IconSprite />
       <a className="skip" href="#main">Skip to content</a>
-      <BookingProvider>
         <Navbar />
         {children}
         <SiteFooter />
         <MobileBar />
-      </BookingProvider>
     </LanguageProvider>
   );
 }
