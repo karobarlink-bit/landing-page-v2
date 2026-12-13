@@ -48,7 +48,7 @@ export default function CoverageFaq({ variant = 'home' }: { variant?: 'home' | '
 
         <div className="v4-faq">
           <div>
-            <p className="v4-eyebrow">FAQ</p>
+            <p className="v4-eyebrow">{t({ en: 'FAQ', ur: 'Sawal jawab' })}</p>
             <h2 id="faq-title">{t({ en: 'Straight answers.', ur: 'Seedhe jawab.' })}</h2>
           </div>
           <div className="v4-faq__list">

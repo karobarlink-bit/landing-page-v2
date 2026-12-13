@@ -222,14 +222,14 @@ export const FOOTER_COPY: FooterCopy = {
   },
   ur: {
     paragraph: 'Islamabad aur Rawalpindi mein offices ke liye managed crews, gharon ke liye verified kaarigar, aur kaam karne walon ke liye asal career.',
-    built:     '© 2026 KarobarLink (SMC-Private) Limited · Pakistan mein built 🇵🇰',
+    built:     '© 2026 KarobarLink (SMC-Private) Limited · Pakistan mein bana 🇵🇰',
     columns: [
       {
         title: 'Workers ke liye',
         links: [
           { label: 'Verified banein', href: APP_ROUTES.onboardingCandidate },
           { label: 'Jobs dekhein',    href: APP_ROUTES.dashboardCandidate  },
-          { label: 'Earnings',        href: APP_ROUTES.dashboardCandidate  },
+          { label: 'Kamai',           href: APP_ROUTES.dashboardCandidate  },
           { label: 'Worker app',      href: APP_ROUTES.registerCandidate   },
         ],
       },
@@ -238,12 +238,12 @@ export const FOOTER_COPY: FooterCopy = {
         links: [
           { label: 'Worker dhoondein',    href: APP_ROUTES.registerClient   },
           { label: 'Client dashboard',    href: APP_ROUTES.dashboardClient  },
-          { label: 'Client onboarding',   href: APP_ROUTES.onboardingClient },
+          { label: 'Client signup',       href: APP_ROUTES.onboardingClient },
           { label: 'Job post karein',     href: APP_ROUTES.createJob        },
         ],
       },
       {
-        title: 'Business',
+        title: 'Karobar ke liye',
         links: [
           { label: 'Agencies',      href: APP_ROUTES.registerBusiness },
           { label: 'AI assistant',  href: APP_ROUTES.aiAssistant      },
@@ -252,14 +252,14 @@ export const FOOTER_COPY: FooterCopy = {
         ],
       },
       {
-        title: 'Trust',
+        title: 'Bharosa',
         links: [
           { label: 'Experts', href: '/experts' },
           { label: 'Articlenama', href: '/articlenama' },
-          { label: 'KYC process', href: '/kyc-process' },
-          { label: 'Privacy',     href: '/privacy'     },
-          { label: 'Terms',       href: '/terms'       },
-          { label: 'Help center', href: '/help-center' },
+          { label: 'KYC ka tareeqa', href: '/kyc-process' },
+          { label: 'Privacy policy', href: '/privacy'     },
+          { label: 'Sharait',     href: '/terms'       },
+          { label: 'Madad',       href: '/help-center' },
         ],
       },
     ],

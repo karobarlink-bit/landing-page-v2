@@ -8,25 +8,25 @@ const PILLARS = [
     icon: 'i-layout', size: 'wide',
     title: { en: 'Turnkey office fit-out', ur: 'Turnkey office fit-out' },
     body: { en: 'Partitioning, flooring, lighting and custom workstations built to spec.', ur: 'Partitions, farsh, lighting aur aap ke design ke mutabiq workstations.' },
-    tags: ['Partitions', 'Gypsum ceilings', 'Flooring', 'Workstations'],
+    tags: [{ en: 'Partitions', ur: 'Partitions' }, { en: 'Gypsum ceilings', ur: 'Gypsum ceiling' }, { en: 'Flooring', ur: 'Farsh' }, { en: 'Workstations', ur: 'Workstations' }],
   },
   {
     icon: 'i-network', size: 'tall',
     title: { en: 'IT, power & networking', ur: 'IT, bijli aur networking' },
     body: { en: 'Structured cabling, server rooms, UPS and solar integration, and access control.', ur: 'Structured cabling, server room, UPS aur solar, aur access control.' },
-    tags: ['Cat6 cabling', 'Server rooms', 'UPS & solar', 'Access control'],
+    tags: [{ en: 'Cat6 cabling', ur: 'Cat6 cabling' }, { en: 'Server rooms', ur: 'Server room' }, { en: 'UPS & solar', ur: 'UPS aur solar' }, { en: 'Access control', ur: 'Access control' }],
   },
   {
     icon: 'i-globe', size: 'tall',
     title: { en: 'Foreign market entry setup', ur: 'Foreign market entry setup' },
     body: { en: 'Ready-to-occupy workspaces for international teams establishing operations in Islamabad and Rawalpindi.', ur: 'Islamabad aur Rawalpindi mein kaam shuru karne wali international teams ke liye foran istemal ke qabil workspace.' },
-    tags: ['Remote approvals', 'Daily photo reports', 'One contract'],
+    tags: [{ en: 'Remote approvals', ur: 'Door se approvals' }, { en: 'Daily photo reports', ur: 'Rozana photo report' }, { en: 'One contract', ur: 'Aik contract' }],
   },
   {
     icon: 'i-wrench', size: 'wide',
     title: { en: 'Preventive facility maintenance', ur: 'Preventive facility maintenance' },
     body: { en: 'Scheduled electrical, plumbing and HVAC upkeep so operations never stall.', ur: 'Bijli, plumbing aur HVAC ki scheduled dekh bhaal, taake kaam kabhi na ruke.' },
-    tags: ['Monthly schedule', 'On-call repairs', 'Signed visit log'],
+    tags: [{ en: 'Monthly schedule', ur: 'Maheenay ka schedule' }, { en: 'On-call repairs', ur: 'Call par repair' }, { en: 'Signed visit log', ur: 'Signed visit record' }],
   },
 ] as const;
 
@@ -53,7 +53,7 @@ export default function B2BCore({ ctaHref = '#proposal' }: { ctaHref?: string })
               </div>
               <h3>{t(p.title)}</h3>
               <p>{t(p.body)}</p>
-              <ul>{p.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+              <ul>{p.tags.map((tag) => <li key={tag.en}>{t(tag)}</li>)}</ul>
             </article>
           ))}
         </div>

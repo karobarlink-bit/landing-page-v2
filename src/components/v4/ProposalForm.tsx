@@ -22,6 +22,12 @@ const ERR_UR: Partial<Record<keyof ProposalErrors, string>> = {
   whatsapp: 'Pakistani mobile number likhein, maslan 300 1234567.',
 };
 
+const SIZE_LABELS: Record<AreaSize, Bi> = {
+  'Under 2,000 sq ft': { en: 'Under 2,000 sq ft', ur: '2,000 sq ft se kam' },
+  '2,000–5,000 sq ft': { en: '2,000–5,000 sq ft', ur: '2,000–5,000 sq ft' },
+  '5,000+ sq ft': { en: '5,000+ sq ft', ur: '5,000 sq ft se zyada' },
+};
+
 type Done = { ref: string; projectType: ProjectType; location: string; areaSize: AreaSize; company: string; name: string };
 
 export default function ProposalForm() {
@@ -98,7 +104,7 @@ export default function ProposalForm() {
             <dl className="v4-confirm__summary">
               <div><dt>{t({ en: 'Project', ur: 'Project' })}</dt><dd>{t(TYPE_LABELS[done.projectType])}</dd></div>
               <div><dt>{t({ en: 'Location', ur: 'Jagah' })}</dt><dd>{done.location}</dd></div>
-              <div><dt>{t({ en: 'Size', ur: 'Size' })}</dt><dd>{done.areaSize}</dd></div>
+              <div><dt>{t({ en: 'Size', ur: 'Size' })}</dt><dd>{t(SIZE_LABELS[done.areaSize])}</dd></div>
             </dl>
             <a className="btn btn--wa btn--lg v4-confirm__wa" href={waLink(deskMessage(done))} target="_blank" rel="noopener">
               <Icon id="i-whatsapp" /> {t({ en: 'Send floor plan on WhatsApp', ur: 'WhatsApp par floor plan bhejein' })}
@@ -131,7 +137,7 @@ export default function ProposalForm() {
               {AREA_SIZES.map((a) => (
                 <label key={a} className={areaSize === a ? 'is-on' : ''}>
                   <input type="radio" name="areaSize" value={a} checked={areaSize === a} onChange={() => setAreaSize(a)} />
-                  {a}
+                  {t(SIZE_LABELS[a])}
                 </label>
               ))}
             </fieldset>

@@ -55,7 +55,7 @@ export default function Proof({ variant = 'home' }: { variant?: 'home' | 'setup'
         <div className={`v4-reviews${reviews.length === 3 ? ' v4-reviews--3' : ''}`}>
           {reviews.map((r) => (
             <figure key={r.name} className="v4-review">
-              <div className="stars stars--yellow" aria-label="5 out of 5">
+              <div className="stars stars--yellow" aria-label={t({ en: '5 out of 5', ur: '5 mein se 5' })}>
                 {Array.from({ length: 5 }).map((_, i) => <Icon key={i} id="i-star" />)}
               </div>
               <blockquote>“{t(r.quote)}”</blockquote>
